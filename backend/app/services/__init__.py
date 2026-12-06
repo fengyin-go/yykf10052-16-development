@@ -22,6 +22,8 @@ from app.services.alert import AlertService
 from app.services.batch import BatchService
 from app.services.notarize import NotarizeService
 from app.services.limit import LimitService
+from app.services.handoff import HandoffService
+from app.services.chain_registry import ChainRegistryService
 
 SERVICES: dict[str, BaseModuleService] = {
     "certificate": CertificateService(),
@@ -44,6 +46,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "batch": BatchService(),
     "notarize": NotarizeService(),
     "limit": LimitService(),
+    "handoff": HandoffService(),
+    "chain_registry": ChainRegistryService(),
 }
 
 

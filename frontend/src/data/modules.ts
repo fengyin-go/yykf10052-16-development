@@ -242,6 +242,30 @@ export const MODULES: ModuleMeta[] = [
     actionTargets: {"额度确认": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["额度总数", "待确认额度", "已确认额度"],
   },
+  {
+    key: "handoff",
+    name: "交接包办理",
+    entity: "交接包",
+    desc: "成组接收根/中间/末端三段证书链，凭接收回执办理末端入册、补件与中断恢复。",
+    fields: ["交接包号", "文件名", "内容指纹", "采纳版本", "回执号", "包状态", "链数量", "待补件数", "已入册数"],
+    statuses: ["已接收", "办理中", "已办结"],
+    actions: [],
+    hold: null,
+    actionTargets: {},
+    metrics: ["交接包总数", "办理中", "已办结"],
+  },
+  {
+    key: "chain_registry",
+    name: "末端入册台账",
+    entity: "入册末端",
+    desc: "每个末端带同一采纳版本的完整三段链，来源包与各证书号全程可追溯。",
+    fields: ["入册编号", "链键", "根证书号", "中间证书号", "末端证书号", "采纳版本", "来源交接包号", "受理包号", "末次来源包号", "状态"],
+    statuses: ["待补件", "可入册", "入册中断", "已入册"],
+    actions: [],
+    hold: null,
+    actionTargets: {},
+    metrics: ["受理末端", "待补件", "已入册"],
+  },
 ]
 
 export const MODULE_BY_KEY: Map<string, ModuleMeta> = new Map(
